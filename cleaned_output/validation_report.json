@@ -1,0 +1,15 @@
+{
+  "engine": "Pandera",
+  "pandera_version": "0.30.1",
+  "status": "passed",
+  "schemas": [
+    "stations_clean",
+    "station_status_history",
+    "feed_freshness_history",
+    "free_vehicle_type_counts"
+  ],
+  "stations_rows": 4579,
+  "history_rows": 39600,
+  "freshness_rows": 24,
+  "free_vehicle_rows": 6
+}

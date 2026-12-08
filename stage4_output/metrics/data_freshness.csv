@@ -1,0 +1,4 @@
+city,newest_collection_utc,status_last_updated,status_ttl_seconds,status_feed_age_seconds,status_feed_stale_by_ttl,source_provider,discovery_url,snapshots,first_collection_utc
+New York,2026-11-29T11:59:11.093426Z,2026-11-29T11:57:15Z,60,116.093,1.0,,,10,2026-11-29T02:34:34.599208Z
+Paris,2026-11-29T12:03:47.990225Z,2026-11-29T12:03:22Z,3600,25.99,0.0,,https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/gbfs.json,7,2026-11-29T02:39:42.658599Z
+Barcelona,2026-11-29T12:26:03.177032Z,2026-11-29T12:26:06Z,0,-2.823,,,https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json,7,2026-11-29T02:38:44.364214Z

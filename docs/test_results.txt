@@ -1,0 +1,58 @@
+Automated test run - 2026-12-02 06:44 UTC
+Command: python -m unittest discover -s tests -v
+
+test_invalid_measurements_are_nulled_and_station_is_retained (test_cleaning.TestBackwardCompatibilityAndPrivacy.test_invalid_measurements_are_nulled_and_station_is_retained) ... ok
+test_previous_11_column_csv_is_still_supported (test_cleaning.TestBackwardCompatibilityAndPrivacy.test_previous_11_column_csv_is_still_supported) ... ok
+test_rotating_vehicle_ids_are_never_written_to_outputs (test_cleaning.TestBackwardCompatibilityAndPrivacy.test_rotating_vehicle_ids_are_never_written_to_outputs) ... ok
+test_parse_unix_seconds_and_iso_utc (test_cleaning.TestHelpers.test_parse_unix_seconds_and_iso_utc) ... ok
+test_86400_placeholder_is_explained_by_not_installed_stations (test_cleaning.TestLatestStudent1Archive.test_86400_placeholder_is_explained_by_not_installed_stations) ... ok
+test_bad_last_reported_is_flagged_without_dropping_station (test_cleaning.TestLatestStudent1Archive.test_bad_last_reported_is_flagged_without_dropping_station) ... ok
+test_capacity_check_flags_all_125_rows (test_cleaning.TestLatestStudent1Archive.test_capacity_check_flags_all_125_rows) ... ok
+test_feed_freshness_preserves_zero_ttl_and_reports_stale_feeds (test_cleaning.TestLatestStudent1Archive.test_feed_freshness_preserves_zero_ttl_and_reports_stale_feeds) ... ok
+test_latest_city_snapshot_counts (test_cleaning.TestLatestStudent1Archive.test_latest_city_snapshot_counts) ... ok
+test_output_keys_and_validation (test_cleaning.TestLatestStudent1Archive.test_output_keys_and_validation) ... ok
+test_paris_version_is_not_claimed_as_feed_reported (test_cleaning.TestLatestStudent1Archive.test_paris_version_is_not_claimed_as_feed_reported) ... ok
+test_privacy_safe_vehicle_aggregation (test_cleaning.TestLatestStudent1Archive.test_privacy_safe_vehicle_aggregation) ... ok
+test_raw_json_audit_and_capacity_enrichment (test_cleaning.TestLatestStudent1Archive.test_raw_json_audit_and_capacity_enrichment) ... ok
+test_real_archive_row_counts_and_deduplication (test_cleaning.TestLatestStudent1Archive.test_real_archive_row_counts_and_deduplication) ... ok
+test_duplicate_station_key_is_rejected (test_cleaning.TestPanderaContracts.test_duplicate_station_key_is_rejected) ... ok
+test_negative_count_and_bad_flag_are_rejected (test_cleaning.TestPanderaContracts.test_negative_count_and_bad_flag_are_rejected) ... ok
+test_placeholder_date_cannot_be_stored (test_cleaning.TestPanderaContracts.test_placeholder_date_cannot_be_stored) ... ok
+test_unflagged_capacity_violation_is_rejected (test_cleaning.TestPanderaContracts.test_unflagged_capacity_violation_is_rejected) ... ok
+test_valid_row_passes (test_cleaning.TestPanderaContracts.test_valid_row_passes) ... ok
+test_connection_failure_is_retried (test_ingestion.IngestionTests.test_connection_failure_is_retried) ... ok
+test_gives_up_after_max_retries (test_ingestion.IngestionTests.test_gives_up_after_max_retries) ... ok
+test_invalid_json_is_reported (test_ingestion.IngestionTests.test_invalid_json_is_reported) ... ok
+test_new_york_downloads_all_12_feeds_and_keeps_capacity (test_ingestion.IngestionTests.test_new_york_downloads_all_12_feeds_and_keeps_capacity) ... ok
+test_optional_feed_failure_is_recorded_and_run_continues (test_ingestion.IngestionTests.test_optional_feed_failure_is_recorded_and_run_continues) ... ok
+test_paris_and_barcelona_formats (test_ingestion.IngestionTests.test_paris_and_barcelona_formats) ... ok
+test_permanent_404_is_not_retried (test_ingestion.IngestionTests.test_permanent_404_is_not_retried) ... ok
+test_rate_limit_waits_between_requests (test_ingestion.IngestionTests.test_rate_limit_waits_between_requests) ... ok
+test_required_feed_failure_stops_the_run (test_ingestion.IngestionTests.test_required_feed_failure_stops_the_run) ... ok
+test_retry_after_header_is_respected (test_ingestion.IngestionTests.test_retry_after_header_is_respected) ... ok
+test_settings_come_from_environment (test_ingestion.IngestionTests.test_settings_come_from_environment) ... ok
+test_temporary_503_is_retried_with_exponential_backoff (test_ingestion.IngestionTests.test_temporary_503_is_retried_with_exponential_backoff) ... ok
+test_vehicle_ids_are_never_saved (test_ingestion.IngestionTests.test_vehicle_ids_are_never_saved) ... ok
+test_analytics_outputs (test_serving.ServingTests.test_analytics_outputs) ... ok
+test_column_lineage_targets_exist (test_serving.ServingTests.test_column_lineage_targets_exist) ... ok
+test_dashboard_runs_without_errors (test_serving.ServingTests.test_dashboard_runs_without_errors) ... ok
+test_known_values (test_serving.ServingTests.test_known_values) ... ok
+test_kpis_match_an_independent_pandas_calculation (test_serving.ServingTests.test_kpis_match_an_independent_pandas_calculation) ... ok
+test_older_snapshots_use_last_known_install_status (test_serving.ServingTests.test_older_snapshots_use_last_known_install_status) ... ok
+test_problem_station_shares_are_percentages (test_serving.ServingTests.test_problem_station_shares_are_percentages) ... ok
+test_serving_layer_is_read_only (test_serving.ServingTests.test_serving_layer_is_read_only) ... ok
+test_serving_views_exist (test_serving.ServingTests.test_serving_views_exist) ... ok
+test_failed_step_blocks_dependent_steps (test_serving.TrackingTests.test_failed_step_blocks_dependent_steps) ... ok
+test_tracker_records_run_steps_datasets_and_lineage (test_serving.TrackingTests.test_tracker_records_run_steps_datasets_and_lineage) ... ok
+test_atomic_rollback_after_data_constraint_failure (test_sqlite_storage.TestSQLiteStorage.test_atomic_rollback_after_data_constraint_failure) ... ok
+test_bad_integer_is_not_silently_coerced (test_sqlite_storage.TestSQLiteStorage.test_bad_integer_is_not_silently_coerced) ... ok
+test_boolean_numeric_conversion (test_sqlite_storage.TestSQLiteStorage.test_boolean_numeric_conversion) ... ok
+test_fks_are_enforced (test_sqlite_storage.TestSQLiteStorage.test_fks_are_enforced) ... ok
+test_json_validated (test_sqlite_storage.TestSQLiteStorage.test_json_validated) ... ok
+test_negative_values_rejected (test_sqlite_storage.TestSQLiteStorage.test_negative_values_rejected) ... ok
+test_rerun_does_not_duplicate (test_sqlite_storage.TestSQLiteStorage.test_rerun_does_not_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 17.603s
+
+OK

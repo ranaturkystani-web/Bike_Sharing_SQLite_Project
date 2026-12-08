@@ -1,0 +1,9 @@
+Created 8 Stage 4 serving views:
+  vw_s4_city_kpis: 3 rows
+  vw_s4_city_timeline: 24 rows
+  vw_s4_data_freshness: 3 rows
+  vw_s4_quality_rates: 3 rows
+  vw_s4_station_known_status: 4,577 rows
+  vw_s4_station_latest: 4,577 rows
+  vw_s4_station_problem_frequency: 4,527 rows
+  vw_s4_station_status: 39,600 rows

@@ -1,0 +1,41 @@
+Created 20 SQLite views:
+  vw_capacity_conflicts
+  vw_city_availability_aggregates
+  vw_city_availability_history
+  vw_data_quality_summary
+  vw_latest_station_status
+  vw_raw_station_enriched
+  vw_raw_station_information
+  vw_raw_station_status
+  vw_s4_city_kpis
+  vw_s4_city_timeline
+  vw_s4_data_freshness
+  vw_s4_quality_rates
+  vw_s4_station_known_status
+  vw_s4_station_latest
+  vw_s4_station_problem_frequency
+  vw_s4_station_status
+  vw_station_bike_change
+  vw_station_fill_rank
+  vw_station_rolling_3_observations
+  vw_station_status_enriched
+vw_capacity_conflicts: 125 rows
+vw_city_availability_aggregates: 3 rows
+vw_city_availability_history: 24 rows
+vw_data_quality_summary: 3 rows
+vw_latest_station_status: 4,577 rows
+vw_raw_station_enriched: 23,346 rows
+vw_raw_station_information: 23,346 rows
+vw_raw_station_status: 23,346 rows
+vw_s4_city_kpis: 3 rows
+vw_s4_city_timeline: 24 rows
+vw_s4_data_freshness: 3 rows
+vw_s4_quality_rates: 3 rows
+vw_s4_station_known_status: 4,577 rows
+vw_s4_station_latest: 4,577 rows
+vw_s4_station_problem_frequency: 4,527 rows
+vw_s4_station_status: 39,600 rows
+vw_station_bike_change: 39,600 rows
+vw_station_fill_rank: 4,521 rows
+vw_station_rolling_3_observations: 39,600 rows
+vw_station_status_enriched: 39,600 rows

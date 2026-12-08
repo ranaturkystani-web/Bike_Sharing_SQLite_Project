@@ -1,0 +1,23 @@
+services:
+  # Builds the database, views, charts and report, then exits.
+  pipeline:
+    build: .
+    command: ["python", "run_pipeline.py"]
+    volumes:
+      - ./cleaned_output:/app/cleaned_output
+      - ./student3_output:/app/student3_output
+      - ./stage4_output:/app/stage4_output
+      - ./pipeline_runs:/app/pipeline_runs
+      - ./stage1_output:/app/stage1_output
+  # Interactive dashboard on http://localhost:8501 (starts after the pipeline finished).
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "stage4_serving/dashboard.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./student3_output:/app/student3_output
+      - ./pipeline_runs:/app/pipeline_runs
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully

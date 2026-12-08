@@ -1,0 +1,47 @@
+stage,source_dataset,source_column,target_dataset,target_column,transformation
+1,gbfs:station_information,station_id,stage1:{city}_stations.csv,station_id,copied as text
+1,gbfs:station_information,name,stage1:{city}_stations.csv,name,GBFS 3.0 list of names -> English text
+1,gbfs:station_information,lat,stage1:{city}_stations.csv,latitude,copied
+1,gbfs:station_information,lon,stage1:{city}_stations.csv,longitude,copied
+1,gbfs:station_information,capacity,stage1:{city}_stations.csv,capacity,copied (was missing for New York in v1; recovered in Stage 2)
+1,gbfs:station_status,num_bikes_available | num_vehicles_available (3.0),stage1:{city}_stations.csv,bikes_available,joined to station_information on station_id
+1,gbfs:station_status,num_docks_available,stage1:{city}_stations.csv,docks_available,joined on station_id
+1,gbfs:station_status,num_bikes_disabled | num_vehicles_disabled (3.0),stage1:{city}_stations.csv,bikes_disabled,joined on station_id
+1,gbfs:station_status,is_installed,stage1:{city}_stations.csv,is_installed,true/false or 0/1 -> 1/0
+1,gbfs:station_status,is_renting,stage1:{city}_stations.csv,is_renting,true/false or 0/1 -> 1/0
+1,gbfs:station_status,is_returning,stage1:{city}_stations.csv,is_returning,true/false or 0/1 -> 1/0
+1,gbfs:station_status,last_reported,stage1:{city}_stations.csv,last_reported,copied (Unix seconds or ISO text)
+1,gbfs:station_status,last_updated | lastUpdatedOther (Paris),stage1:{city}_stations.csv,status_last_updated,feed-level time
+1,gbfs:station_status,ttl,stage1:{city}_stations.csv,status_ttl,feed-level TTL (0 kept)
+1,collector clock,UTC time after station_status download,stage1:{city}_stations.csv,collected_at,UTC ISO-8601
+2,stage1:{city}_stations.csv,station_id,stage2:stations_clean.csv,station_id,trimmed text; key is (city; station_id)
+2,stage1:{city}_stations.csv,name,stage2:stations_clean.csv,name,newest non-empty value
+2,stage1:{city}_stations.csv + raw JSON,latitude,stage2:stations_clean.csv,latitude,numeric; outside -90..90 -> NULL
+2,stage1:{city}_stations.csv + raw JSON,longitude,stage2:stations_clean.csv,longitude,numeric; outside -180..180 -> NULL
+2,stage1:{city}_stations.csv + raw JSON,capacity,stage2:stations_clean.csv,capacity,whole number >= 0; blank filled from same-time raw JSON; newest known value
+2,stage1:{city}_stations.csv,bikes_available,stage2:station_status_history_clean.csv,bikes_available,whole number >= 0 else NULL (never 0)
+2,stage1:{city}_stations.csv,docks_available,stage2:station_status_history_clean.csv,docks_available,whole number >= 0 else NULL
+2,stage1:{city}_stations.csv + raw JSON,is_installed,stage2:station_status_history_clean.csv,is_installed,0/1; blank filled from same-time raw JSON
+2,stage1:{city}_stations.csv + raw JSON,is_renting,stage2:station_status_history_clean.csv,is_renting,0/1; blank filled from same-time raw JSON
+2,stage1:{city}_stations.csv + raw JSON,is_returning,stage2:station_status_history_clean.csv,is_returning,0/1; blank filled from same-time raw JSON
+2,stage1:{city}_stations.csv,last_reported,stage2:station_status_history_clean.csv,last_reported,UTC ISO-8601; 86400 placeholder -> NULL
+2,stage1:{city}_stations.csv,last_reported,stage2:station_status_history_clean.csv,last_reported_placeholder_86400,TRUE when value = 86400
+2,stage1:{city}_stations.csv,collected_at,stage2:station_status_history_clean.csv,collected_at,UTC ISO-8601; part of key
+2,stage2:stations_clean.csv,capacity,stage2:station_status_history_clean.csv,station_capacity,newest known capacity of the station
+2,stage2:station_status_history_clean.csv,bikes_available + docks_available + station_capacity,stage2:station_status_history_clean.csv,capacity_exceeded,TRUE when bikes + docks > capacity
+2,stage1:{city}_stations.csv,status_ttl + status_last_updated + collected_at,stage2:station_status_history_clean.csv,status_feed_stale_by_ttl,feed age > TTL (NULL if age < 0)
+3,stage2:stations_clean.csv,*,sqlite:stations,*,same names; upsert on (city; station_id)
+3,stage2:station_status_history_clean.csv,*,sqlite:station_status_history,*,same names; upsert on (city; station_id; collected_at)
+4,sqlite:station_status_history,is_installed,sqlite:vw_s4_station_status,in_service,reported value else last known value else 1
+4,sqlite:station_status_history,bikes_available + docks_available,sqlite:vw_s4_station_status,fill_ratio,bikes / (bikes + docks)
+4,sqlite:station_status_history,bikes_available + is_renting,sqlite:vw_s4_station_status,is_empty,in service AND renting AND bikes = 0
+4,sqlite:station_status_history,docks_available + is_returning,sqlite:vw_s4_station_status,is_full,in service AND returning AND docks = 0
+4,sqlite:stations,name + latitude + longitude + capacity,sqlite:vw_s4_station_latest,name,joined on (city; station_id) for the newest snapshot
+4,sqlite:vw_s4_station_latest,bikes_available,sqlite:vw_s4_city_kpis,bikes_available,SUM for stations in service
+4,sqlite:vw_s4_station_latest,capacity,sqlite:vw_s4_city_kpis,total_capacity,SUM for stations in service
+4,sqlite:vw_s4_station_latest,bikes_available + docks_available,sqlite:vw_s4_city_kpis,fill_pct,100 * SUM(bikes) / SUM(bikes + docks)
+4,sqlite:vw_s4_station_latest,is_empty,sqlite:vw_s4_city_kpis,empty_pct,100 * SUM(is_empty) / SUM(in_service)
+4,sqlite:vw_s4_station_latest,is_full,sqlite:vw_s4_city_kpis,full_pct,100 * SUM(is_full) / SUM(in_service)
+4,sqlite:vw_s4_station_status,is_empty,sqlite:vw_s4_station_problem_frequency,empty_share_pct,100 * times empty / snapshots in service
+4,sqlite:vw_s4_station_status,fill_ratio,sqlite:vw_s4_city_timeline,fill_pct,per city and collection time
+4,sqlite:vw_s4_city_kpis,*,serving:dashboard + analytics_report.html,KPI cards and charts,read-only display

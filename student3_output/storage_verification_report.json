@@ -1,0 +1,221 @@
+{
+  "run_at_utc": "2026-12-02T06:43:07+00:00",
+  "engine": "SQLite",
+  "database": "./student3_output/bike_sharing.sqlite",
+  "passed": 27,
+  "total": 27,
+  "checks": [
+    {
+      "check": "all batch rows stored: stations",
+      "passed": true,
+      "detail": "CSV unique=4579, missing in SQLite=0, SQLite total=4579"
+    },
+    {
+      "check": "all batch rows stored: station_status_history",
+      "passed": true,
+      "detail": "CSV unique=39600, missing in SQLite=0, SQLite total=39600"
+    },
+    {
+      "check": "all batch rows stored: feed_freshness_history",
+      "passed": true,
+      "detail": "CSV unique=24, missing in SQLite=0, SQLite total=24"
+    },
+    {
+      "check": "all batch rows stored: free_vehicle_type_counts",
+      "passed": true,
+      "detail": "CSV unique=6, missing in SQLite=0, SQLite total=6"
+    },
+    {
+      "check": "all batch rows stored: raw_gbfs_feed_stage",
+      "passed": true,
+      "detail": "CSV unique=28, missing in SQLite=0, SQLite total=28"
+    },
+    {
+      "check": "cities count",
+      "passed": true,
+      "detail": "3 cities expected"
+    },
+    {
+      "check": "no duplicate station keys",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no duplicate history keys",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no orphan records",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no orphan stations",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "SQLite foreign keys enabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "primary keys and foreign keys defined",
+      "passed": true,
+      "detail": "{'cities': 0, 'stations': 1, 'station_status_history': 2, 'feed_freshness_history': 1, 'free_vehicle_type_counts': 1, 'raw_gbfs_feed_stage': 1}"
+    },
+    {
+      "check": "reject status with unknown station",
+      "passed": true,
+      "detail": "constraint rejected test row"
+    },
+    {
+      "check": "reject negative bikes",
+      "passed": true,
+      "detail": "constraint rejected test row"
+    },
+    {
+      "check": "reject invalid latitude",
+      "passed": true,
+      "detail": "constraint rejected test row"
+    },
+    {
+      "check": "reject duplicate observation",
+      "passed": true,
+      "detail": "constraint rejected test row"
+    },
+    {
+      "check": "reject station in unknown city",
+      "passed": true,
+      "detail": "constraint rejected test row"
+    },
+    {
+      "check": "reject NULL station_id",
+      "passed": true,
+      "detail": "constraint rejected test row"
+    },
+    {
+      "check": "negative tests leave no test rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "empty capacity never stored as 0",
+      "passed": true,
+      "detail": "CSV empty=2, stored as 0=0, SQLite NULL=2"
+    },
+    {
+      "check": "TTL zero preserved",
+      "passed": true,
+      "detail": "CSV rows with TTL 0=2136, SQLite=2136"
+    },
+    {
+      "check": "no rotating bike or vehicle identifiers",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "check": "all staged raw GBFS JSON documents valid",
+      "passed": true,
+      "detail": "invalid=0"
+    },
+    {
+      "check": "capacity rule: every row above capacity is flagged",
+      "passed": true,
+      "detail": "above capacity=125, flagged=125"
+    },
+    {
+      "check": "86400 placeholder rows are not-installed stations",
+      "passed": true,
+      "detail": "rows with known status=240, installed=0"
+    },
+    {
+      "check": "86400 placeholder never stored as a date",
+      "passed": true,
+      "detail": "stored as date=0"
+    },
+    {
+      "check": "reject false capacity flag",
+      "passed": true,
+      "detail": "CHECK constraint rejected test update"
+    }
+  ],
+  "summaries": {
+    "data_quality": [
+      {
+        "city": "Barcelona",
+        "status_rows": 3742,
+        "capacity_exceeded_rows": 0,
+        "last_reported_86400_rows": 0,
+        "placeholder_rows_not_installed": 0,
+        "not_installed_rows": 16,
+        "stale_status_feed_rows": 1068,
+        "feed_time_ahead_rows": 1068,
+        "station_report_older_than_24h_rows": 35
+      },
+      {
+        "city": "New York",
+        "status_rows": 25190,
+        "capacity_exceeded_rows": 21,
+        "last_reported_86400_rows": 400,
+        "placeholder_rows_not_installed": 240,
+        "not_installed_rows": 264,
+        "stale_status_feed_rows": 15114,
+        "feed_time_ahead_rows": 0,
+        "station_report_older_than_24h_rows": 253
+      },
+      {
+        "city": "Paris",
+        "status_rows": 10668,
+        "capacity_exceeded_rows": 104,
+        "last_reported_86400_rows": 0,
+        "placeholder_rows_not_installed": 0,
+        "not_installed_rows": 16,
+        "stale_status_feed_rows": 0,
+        "feed_time_ahead_rows": 0,
+        "station_report_older_than_24h_rows": 157
+      }
+    ],
+    "stations_per_city": [
+      {
+        "city": "Barcelona",
+        "stations": 536,
+        "in_current_snapshot": 534
+      },
+      {
+        "city": "New York",
+        "stations": 2519,
+        "in_current_snapshot": 2519
+      },
+      {
+        "city": "Paris",
+        "stations": 1524,
+        "in_current_snapshot": 1524
+      }
+    ],
+    "collections_per_city": [
+      {
+        "city": "Barcelona",
+        "snapshots": 7,
+        "first_collection": "2026-11-29T02:38:44.364214Z",
+        "last_collection": "2026-11-29T12:26:03.177032Z",
+        "status_rows": 3742
+      },
+      {
+        "city": "New York",
+        "snapshots": 10,
+        "first_collection": "2026-11-29T02:34:34.599208Z",
+        "last_collection": "2026-11-29T11:59:11.093426Z",
+        "status_rows": 25190
+      },
+      {
+        "city": "Paris",
+        "snapshots": 7,
+        "first_collection": "2026-11-29T02:39:42.658599Z",
+        "last_collection": "2026-11-29T12:03:47.990225Z",
+        "status_rows": 10668
+      }
+    ]
+  }
+}

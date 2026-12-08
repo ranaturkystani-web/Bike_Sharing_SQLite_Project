@@ -1,0 +1,29 @@
+[PASS] row count stations: CSV unique=4579, SQLite=4579
+[PASS] row count station_status_history: CSV unique=39600, SQLite=39600
+[PASS] row count feed_freshness_history: CSV unique=24, SQLite=24
+[PASS] row count free_vehicle_type_counts: CSV unique=6, SQLite=6
+[PASS] row count raw_gbfs_feed_stage: CSV unique=28, SQLite=28
+[PASS] cities count: 3 cities expected
+[PASS] no duplicate station keys: 
+[PASS] no duplicate history keys: 
+[PASS] no orphan records: 
+[PASS] no orphan stations: 
+[PASS] SQLite foreign keys enabled: 
+[PASS] primary keys and foreign keys defined: {'cities': 0, 'stations': 1, 'station_status_history': 2, 'feed_freshness_history': 1, 'free_vehicle_type_counts': 1, 'raw_gbfs_feed_stage': 1}
+[PASS] reject status with unknown station: constraint rejected test row
+[PASS] reject negative bikes: constraint rejected test row
+[PASS] reject invalid latitude: constraint rejected test row
+[PASS] reject duplicate observation: constraint rejected test row
+[PASS] reject station in unknown city: constraint rejected test row
+[PASS] reject NULL station_id: constraint rejected test row
+[PASS] negative tests leave no test rows: 
+[PASS] empty capacity remains NULL: CSV empty=2, SQLite NULL=2
+[PASS] TTL zero preserved: CSV=2136, SQLite=2136
+[PASS] no rotating bike or vehicle identifiers: none
+[PASS] all staged raw GBFS JSON documents valid: invalid=0
+[PASS] capacity rule: every row above capacity is flagged: above capacity=125, flagged=125
+[PASS] 86400 placeholder rows are not-installed stations: rows with known status=240, installed=0
+[PASS] 86400 placeholder never stored as a date: stored as date=0
+[PASS] reject false capacity flag: CHECK constraint rejected test update
+
+RESULT: 27/27 checks passed

@@ -1,0 +1,46 @@
+digraph A {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.32, pad=0.25, compound=true, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#8A8A8A", fillcolor="white", margin="0.15,0.07"];
+  edge  [color="#4A4A4A", arrowsize=0.7];
+
+  subgraph cluster_src { label=<<B>Data sources (public GBFS APIs)</B>>; style="rounded"; color="#BBBBBB"; fontsize=12;
+    ny [label="Citi Bike - New York\nGBFS 2.3"]; pa [label="Velib' - Paris\nversion not reported"]; bc [label="Bicing - Barcelona\nGBFS 3.0"];
+    { rank=same; ny; pa; bc; } }
+
+  subgraph cluster_orch { label=<<B>run_pipeline.py</B>: steps run in dependency order, a failed step is retried,<BR/>later steps are skipped if a step fails, every run and dataset is tracked, optional schedule>;
+    style="dashed,rounded"; color="#0E6B6B"; fontcolor="#0E6B6B"; fontsize=11;
+
+    subgraph cluster_s1 { label=<<B>Stage 1 - Ingestion</B>>; style="rounded,filled"; fillcolor="#E8F3F3"; color="#0E6B6B"; fontsize=12;
+      ing [label="gbfs_ingest.py\nfeed discovery, timeout, retry,\nbackoff, Retry-After, rate limit, logs"];
+      raw [label="Raw zone\nJSON (latest + history), metadata,\nstation CSV per city", shape=folder];
+      { rank=same; ing; raw; } }
+
+    subgraph cluster_s2 { label=<<B>Stage 2 - Transformation &amp; Quality</B>>; style="rounded,filled"; fillcolor="#FBF5E6"; color="#A88A45"; fontsize=12;
+      cln [label="clean_bike_data.py (pandas)\nunify, UTC times, join raw JSON,\nremove duplicates, quality flags"];
+      pdr [label="Pandera contracts\nstop the run on\ninvalid rows"];
+      cso [label="Clean CSV files\n+ quality reports", shape=folder];
+      { rank=same; cln; pdr; cso; } }
+
+    subgraph cluster_s3 { label=<<B>Stage 3 - Storage &amp; Modeling</B>>; style="rounded,filled"; fillcolor="#EEF2F7"; color="#1F4E79"; fontsize=12;
+      ld  [label="load_to_sqlite.py\none transaction, upsert,\nrejected rows file"];
+      db  [label="SQLite database\n6 tables, PK, FK, CHECK", shape=cylinder];
+      vw  [label="12 SQL views\nJOIN, LAG, RANK,\nrolling average, JSON"];
+      ver [label="verify_sqlite.py\n27 checks + backup"];
+      { rank=same; ld; db; vw; } }
+
+    subgraph cluster_s4 { label=<<B>Stage 4 - Serving &amp; Analytics</B>>; style="rounded,filled"; fillcolor="#F3EEF8"; color="#6a4ce2"; fontsize=12;
+      sv   [label="8 serving views\nKPIs, timeline,\nproblem stations"];
+      ana  [label="build_analytics.py\nMatplotlib charts,\nHTML report, metric CSVs"];
+      dash [label="Streamlit dashboard\nfilters, map, trends,\nquality, lineage"];
+      { rank=same; ana; dash; } }
+  }
+  trk [label="Tracking database\nruns, steps, datasets\n(rows, SHA-256), lineage", shape=cylinder, fillcolor="#FFFFFF"];
+  users [label="Users\n(team, doctor)", shape=ellipse, fillcolor="#F6F6F6"];
+
+  ny -> ing; pa -> ing; bc -> ing;
+  ing -> raw; raw -> cln; cln -> pdr -> cso; cso -> ld; ld -> db -> vw; db -> ver [style=dashed, arrowhead=none];
+  vw -> ver [style=invis];
+  vw -> sv; sv -> ana; sv -> dash; dash -> users; ana -> users [style=dashed];
+  trk -> dash [style=dashed];
+  { rank=same; sv; trk; }
+}

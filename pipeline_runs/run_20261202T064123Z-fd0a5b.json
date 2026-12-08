@@ -1,0 +1,1376 @@
+{
+  "job_run": [
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "started_at": "2026-12-02T06:41:23+00:00",
+      "finished_at": "2026-12-02T06:41:37+00:00",
+      "status": "success",
+      "mode": "archive",
+      "trigger": "manual",
+      "steps_ok": 7,
+      "steps_total": 7
+    }
+  ],
+  "step_run": [
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "attempt": 1,
+      "started_at": "2026-12-02T06:41:23+00:00",
+      "finished_at": "2026-12-02T06:41:28+00:00",
+      "status": "success",
+      "exit_code": 0,
+      "seconds": 5.23,
+      "depends_on": "",
+      "log_file": "pipeline_runs/2_clean_and_validate.out.txt"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_backup",
+      "attempt": 1,
+      "started_at": "2026-12-02T06:41:33+00:00",
+      "finished_at": "2026-12-02T06:41:33+00:00",
+      "status": "success",
+      "exit_code": 0,
+      "seconds": 0.38,
+      "depends_on": "3_verify_storage",
+      "log_file": "pipeline_runs/3_backup.out.txt"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "attempt": 1,
+      "started_at": "2026-12-02T06:41:31+00:00",
+      "finished_at": "2026-12-02T06:41:31+00:00",
+      "status": "success",
+      "exit_code": 0,
+      "seconds": 0.43,
+      "depends_on": "3_load_sqlite",
+      "log_file": "pipeline_runs/3_create_views.out.txt"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "attempt": 1,
+      "started_at": "2026-12-02T06:41:29+00:00",
+      "finished_at": "2026-12-02T06:41:31+00:00",
+      "status": "success",
+      "exit_code": 0,
+      "seconds": 2.3,
+      "depends_on": "2_clean_and_validate",
+      "log_file": "pipeline_runs/3_load_sqlite.out.txt"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "attempt": 1,
+      "started_at": "2026-12-02T06:41:32+00:00",
+      "finished_at": "2026-12-02T06:41:33+00:00",
+      "status": "success",
+      "exit_code": 0,
+      "seconds": 1.14,
+      "depends_on": "3_create_views",
+      "log_file": "pipeline_runs/3_verify_storage.out.txt"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "attempt": 1,
+      "started_at": "2026-12-02T06:41:34+00:00",
+      "finished_at": "2026-12-02T06:41:36+00:00",
+      "status": "success",
+      "exit_code": 0,
+      "seconds": 2.4,
+      "depends_on": "4_serving_views,3_verify_storage",
+      "log_file": "pipeline_runs/4_build_analytics.out.txt"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "attempt": 1,
+      "started_at": "2026-12-02T06:41:33+00:00",
+      "finished_at": "2026-12-02T06:41:34+00:00",
+      "status": "success",
+      "exit_code": 0,
+      "seconds": 0.39,
+      "depends_on": "3_create_views",
+      "log_file": "pipeline_runs/4_serving_views.out.txt"
+    }
+  ],
+  "dataset_version": [
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "role": "input",
+      "dataset": "input/Bike_Sharing_Project_Student1_Latest.zip",
+      "kind": "zip",
+      "rows": null,
+      "columns": null,
+      "sha256": "178b0e9d379becb1411098bb49fbf1672ac0953a7fbfa5c1692e264bcf7ba2c3",
+      "bytes": 4279332,
+      "modified_at": "2026-12-02T06:02:48+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "role": "output",
+      "dataset": "cleaned_output/feed_freshness_history.csv",
+      "kind": "csv",
+      "rows": 24,
+      "columns": "[\"city\", \"collected_at\", \"info_last_updated\", \"info_ttl_seconds\", \"info_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_last_updated\", \"status_ttl_seconds\", \"status_feed_age_seconds\", \"status_feed_stale_by_ttl\", \"status_feed_timestamp_ahead_of_collection\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"raw_snapshot_matched\", \"source_files\"]",
+      "sha256": "9967734531e36ac1ffe1c0cf6e25e32e4cc11238c0b4d174629c2d58abcc521d",
+      "bytes": 6291,
+      "modified_at": "2026-12-02T06:41:28+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "role": "output",
+      "dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "kind": "csv",
+      "rows": 6,
+      "columns": "[\"city\", \"collected_at\", \"feed_name\", \"vehicle_type_id\", \"available_vehicle_count\", \"total_vehicle_records_observed\", \"last_updated\", \"ttl_seconds\", \"feed_age_seconds\", \"feed_stale_by_ttl\", \"source_file\"]",
+      "sha256": "875263ae2a5e1c8bef2f99d42d0f3ebb1da8629c7894639434b7b993713388d8",
+      "bytes": 1074,
+      "modified_at": "2026-12-02T06:41:28+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "role": "output",
+      "dataset": "cleaned_output/quality_report.json",
+      "kind": "json",
+      "rows": null,
+      "columns": null,
+      "sha256": "6234fe5a3f688117ec9e38d5374267aa6ebba60e212da21fa8893072acd4b08b",
+      "bytes": 11518,
+      "modified_at": "2026-12-02T06:41:28+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "role": "output",
+      "dataset": "cleaned_output/station_status_history_clean.csv",
+      "kind": "csv",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"bikes_available\", \"docks_available\", \"last_reported\", \"collected_at\", \"info_last_updated\", \"status_last_updated\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"info_feed_age_seconds\", \"status_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"status_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_feed_timestamp_ahead_of_collection\", \"last_reported_age_hours\", \"last_reported_stale_over_24h\", \"last_reported_future_vs_collection\", \"status_missing\", \"raw_snapshot_matched\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"bikes_disabled\", \"docks_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"station_capacity\", \"capacity_exceeded\", \"capacity_excess\", \"last_reported_placeholder_86400\", \"station_not_installed\", \"inactive_station_placeholder_timestamp\", \"issue_flags\", \"source_file\"]",
+      "sha256": "f3bd97ed439d06356a74699addad27024ddf517fd7473ca4af035670c59540ee",
+      "bytes": 14084864,
+      "modified_at": "2026-12-02T06:41:27+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "role": "output",
+      "dataset": "cleaned_output/stations_clean.csv",
+      "kind": "csv",
+      "rows": 4579,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"invalid_coordinates\", \"metadata_collected_at\", \"capacity_source_collected_at\", \"source_provider\", \"gbfs_version\", \"gbfs_version_evidence\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"observed_in_current_snapshot\"]",
+      "sha256": "81174a3d4e8e33ad5e489094cb0697d43920ba3485e4d987b3bdbe2ce52663d5",
+      "bytes": 1713655,
+      "modified_at": "2026-12-02T06:41:27+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "2_clean_and_validate",
+      "role": "output",
+      "dataset": "cleaned_output/validation_report.json",
+      "kind": "json",
+      "rows": null,
+      "columns": null,
+      "sha256": "d22f998b85580c58f7920f94f8cfe5bfccaa154665ec2ebcf240e6fb32aef004",
+      "bytes": 311,
+      "modified_at": "2026-12-02T06:41:28+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_backup",
+      "role": "input",
+      "dataset": "student3_output/bike_sharing.sqlite",
+      "kind": "sqlite",
+      "rows": null,
+      "columns": null,
+      "sha256": "b0879d7db4e8fc65531fde1121e1b2f1e794a30a5529afae50db8fe1d80ae546",
+      "bytes": 60788736,
+      "modified_at": "2026-12-02T06:41:31+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_backup",
+      "role": "output",
+      "dataset": "student3_output/bike_sharing_backup.sqlite",
+      "kind": "sqlite",
+      "rows": null,
+      "columns": null,
+      "sha256": "d2d556edae6a4a276e47ebb3e0d4a07a1e3997199c5a7165dc80f1eb754db3f6",
+      "bytes": 60788736,
+      "modified_at": "2026-12-02T06:41:33+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "kind": "sqlite table",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"last_reported\", \"info_last_updated\", \"status_last_updated\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"info_feed_age_seconds\", \"status_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"status_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_feed_timestamp_ahead_of_collection\", \"last_reported_age_hours\", \"last_reported_stale_over_24h\", \"last_reported_future_vs_collection\", \"status_missing\", \"raw_snapshot_matched\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"bikes_disabled\", \"docks_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"station_capacity\", \"capacity_exceeded\", \"capacity_excess\", \"last_reported_placeholder_86400\", \"station_not_installed\", \"inactive_station_placeholder_timestamp\", \"issue_flags\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "kind": "sqlite table",
+      "rows": 4579,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"invalid_coordinates\", \"metadata_collected_at\", \"capacity_source_collected_at\", \"source_provider\", \"gbfs_version\", \"gbfs_version_evidence\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"observed_in_current_snapshot\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_capacity_conflicts",
+      "kind": "sqlite view",
+      "rows": 125,
+      "columns": "[\"city\", \"station_id\", \"name\", \"collected_at\", \"bikes_available\", \"docks_available\", \"station_capacity\", \"capacity_excess\", \"is_installed\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_city_availability_history",
+      "kind": "sqlite view",
+      "rows": 24,
+      "columns": "[\"city\", \"collected_at\", \"stations_reporting\", \"bikes_available\", \"docks_available\", \"avg_bikes_per_station\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"status_rows\", \"capacity_exceeded_rows\", \"last_reported_86400_rows\", \"placeholder_rows_not_installed\", \"not_installed_rows\", \"stale_status_feed_rows\", \"feed_time_ahead_rows\", \"station_report_older_than_24h_rows\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_latest_station_status",
+      "kind": "sqlite view",
+      "rows": 4577,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"last_reported\", \"info_last_updated\", \"status_last_updated\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"info_feed_age_seconds\", \"status_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"status_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_feed_timestamp_ahead_of_collection\", \"last_reported_age_hours\", \"last_reported_stale_over_24h\", \"last_reported_future_vs_collection\", \"status_missing\", \"raw_snapshot_matched\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"bikes_disabled\", \"docks_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"station_capacity\", \"capacity_exceeded\", \"capacity_excess\", \"last_reported_placeholder_86400\", \"station_not_installed\", \"inactive_station_placeholder_timestamp\", \"issue_flags\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_bike_change",
+      "kind": "sqlite view",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"previous_bikes_available\", \"previous_collected_at\", \"bikes_change\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_fill_rank",
+      "kind": "sqlite view",
+      "rows": 4521,
+      "columns": "[\"city\", \"station_id\", \"name\", \"capacity\", \"bikes_available\", \"fill_ratio\", \"rank_fullest\", \"rank_emptiest\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_create_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_status_enriched",
+      "kind": "sqlite view",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"collected_at\", \"bikes_available\", \"docks_available\", \"last_reported\", \"status_missing\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"status_feed_stale_by_ttl\", \"last_reported_stale_over_24h\", \"issue_flags\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "input",
+      "dataset": "cleaned_output/feed_freshness_history.csv",
+      "kind": "csv",
+      "rows": 24,
+      "columns": "[\"city\", \"collected_at\", \"info_last_updated\", \"info_ttl_seconds\", \"info_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_last_updated\", \"status_ttl_seconds\", \"status_feed_age_seconds\", \"status_feed_stale_by_ttl\", \"status_feed_timestamp_ahead_of_collection\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"raw_snapshot_matched\", \"source_files\"]",
+      "sha256": "9967734531e36ac1ffe1c0cf6e25e32e4cc11238c0b4d174629c2d58abcc521d",
+      "bytes": 6291,
+      "modified_at": "2026-12-02T06:41:28+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "input",
+      "dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "kind": "csv",
+      "rows": 6,
+      "columns": "[\"city\", \"collected_at\", \"feed_name\", \"vehicle_type_id\", \"available_vehicle_count\", \"total_vehicle_records_observed\", \"last_updated\", \"ttl_seconds\", \"feed_age_seconds\", \"feed_stale_by_ttl\", \"source_file\"]",
+      "sha256": "875263ae2a5e1c8bef2f99d42d0f3ebb1da8629c7894639434b7b993713388d8",
+      "bytes": 1074,
+      "modified_at": "2026-12-02T06:41:28+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "input",
+      "dataset": "cleaned_output/station_status_history_clean.csv",
+      "kind": "csv",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"bikes_available\", \"docks_available\", \"last_reported\", \"collected_at\", \"info_last_updated\", \"status_last_updated\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"info_feed_age_seconds\", \"status_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"status_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_feed_timestamp_ahead_of_collection\", \"last_reported_age_hours\", \"last_reported_stale_over_24h\", \"last_reported_future_vs_collection\", \"status_missing\", \"raw_snapshot_matched\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"bikes_disabled\", \"docks_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"station_capacity\", \"capacity_exceeded\", \"capacity_excess\", \"last_reported_placeholder_86400\", \"station_not_installed\", \"inactive_station_placeholder_timestamp\", \"issue_flags\", \"source_file\"]",
+      "sha256": "f3bd97ed439d06356a74699addad27024ddf517fd7473ca4af035670c59540ee",
+      "bytes": 14084864,
+      "modified_at": "2026-12-02T06:41:27+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "input",
+      "dataset": "cleaned_output/stations_clean.csv",
+      "kind": "csv",
+      "rows": 4579,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"invalid_coordinates\", \"metadata_collected_at\", \"capacity_source_collected_at\", \"source_provider\", \"gbfs_version\", \"gbfs_version_evidence\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"observed_in_current_snapshot\"]",
+      "sha256": "81174a3d4e8e33ad5e489094cb0697d43920ba3485e4d987b3bdbe2ce52663d5",
+      "bytes": 1713655,
+      "modified_at": "2026-12-02T06:41:27+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#cities",
+      "kind": "sqlite table",
+      "rows": 3,
+      "columns": "[\"city\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#feed_freshness_history",
+      "kind": "sqlite table",
+      "rows": 24,
+      "columns": "[\"city\", \"collected_at\", \"info_last_updated\", \"info_ttl_seconds\", \"info_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_last_updated\", \"status_ttl_seconds\", \"status_feed_age_seconds\", \"status_feed_stale_by_ttl\", \"status_feed_timestamp_ahead_of_collection\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"raw_snapshot_matched\", \"source_files\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#free_vehicle_type_counts",
+      "kind": "sqlite table",
+      "rows": 6,
+      "columns": "[\"city\", \"collected_at\", \"feed_name\", \"vehicle_type_id\", \"available_vehicle_count\", \"total_vehicle_records_observed\", \"last_updated\", \"ttl_seconds\", \"feed_age_seconds\", \"feed_stale_by_ttl\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#raw_gbfs_feed_stage",
+      "kind": "sqlite table",
+      "rows": 28,
+      "columns": "[\"city\", \"collected_at\", \"feed_name\", \"payload\", \"raw_collected_at\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "kind": "sqlite table",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"last_reported\", \"info_last_updated\", \"status_last_updated\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"info_feed_age_seconds\", \"status_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"status_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_feed_timestamp_ahead_of_collection\", \"last_reported_age_hours\", \"last_reported_stale_over_24h\", \"last_reported_future_vs_collection\", \"status_missing\", \"raw_snapshot_matched\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"bikes_disabled\", \"docks_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"station_capacity\", \"capacity_exceeded\", \"capacity_excess\", \"last_reported_placeholder_86400\", \"station_not_installed\", \"inactive_station_placeholder_timestamp\", \"issue_flags\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_load_sqlite",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "kind": "sqlite table",
+      "rows": 4579,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"invalid_coordinates\", \"metadata_collected_at\", \"capacity_source_collected_at\", \"source_provider\", \"gbfs_version\", \"gbfs_version_evidence\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"observed_in_current_snapshot\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#cities",
+      "kind": "sqlite table",
+      "rows": 3,
+      "columns": "[\"city\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#feed_freshness_history",
+      "kind": "sqlite table",
+      "rows": 24,
+      "columns": "[\"city\", \"collected_at\", \"info_last_updated\", \"info_ttl_seconds\", \"info_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_last_updated\", \"status_ttl_seconds\", \"status_feed_age_seconds\", \"status_feed_stale_by_ttl\", \"status_feed_timestamp_ahead_of_collection\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"raw_snapshot_matched\", \"source_files\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#free_vehicle_type_counts",
+      "kind": "sqlite table",
+      "rows": 6,
+      "columns": "[\"city\", \"collected_at\", \"feed_name\", \"vehicle_type_id\", \"available_vehicle_count\", \"total_vehicle_records_observed\", \"last_updated\", \"ttl_seconds\", \"feed_age_seconds\", \"feed_stale_by_ttl\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#raw_gbfs_feed_stage",
+      "kind": "sqlite table",
+      "rows": 28,
+      "columns": "[\"city\", \"collected_at\", \"feed_name\", \"payload\", \"raw_collected_at\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "kind": "sqlite table",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"last_reported\", \"info_last_updated\", \"status_last_updated\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"info_feed_age_seconds\", \"status_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"status_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_feed_timestamp_ahead_of_collection\", \"last_reported_age_hours\", \"last_reported_stale_over_24h\", \"last_reported_future_vs_collection\", \"status_missing\", \"raw_snapshot_matched\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"bikes_disabled\", \"docks_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"station_capacity\", \"capacity_exceeded\", \"capacity_excess\", \"last_reported_placeholder_86400\", \"station_not_installed\", \"inactive_station_placeholder_timestamp\", \"issue_flags\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "kind": "sqlite table",
+      "rows": 4579,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"invalid_coordinates\", \"metadata_collected_at\", \"capacity_source_collected_at\", \"source_provider\", \"gbfs_version\", \"gbfs_version_evidence\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"observed_in_current_snapshot\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "3_verify_storage",
+      "role": "output",
+      "dataset": "student3_output/storage_verification_report.json",
+      "kind": "json",
+      "rows": null,
+      "columns": null,
+      "sha256": "7092037ea58e7fa75b71b233d3a69e7b0a10ed57c8b3becd042bef8314ecdd8c",
+      "bytes": 5822,
+      "modified_at": "2026-12-02T06:41:33+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"snapshot_utc\", \"stations\", \"stations_in_service\", \"stations_not_installed\", \"total_capacity\", \"bikes_available\", \"docks_available\", \"bikes_disabled\", \"fill_pct\", \"empty_stations\", \"full_stations\", \"empty_pct\", \"full_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline",
+      "kind": "sqlite view",
+      "rows": 24,
+      "columns": "[\"city\", \"collected_at\", \"stations_in_service\", \"bikes_available\", \"docks_available\", \"fill_pct\", \"empty_pct\", \"full_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"newest_collection_utc\", \"status_last_updated\", \"status_ttl_seconds\", \"status_feed_age_seconds\", \"status_feed_stale_by_ttl\", \"source_provider\", \"discovery_url\", \"snapshots\", \"first_collection_utc\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"status_rows\", \"capacity_exceeded_rows\", \"capacity_exceeded_pct\", \"last_reported_86400_rows\", \"last_reported_86400_pct\", \"not_installed_rows\", \"not_installed_pct\", \"stale_status_feed_rows\", \"stale_status_feed_pct\", \"feed_time_ahead_rows\", \"feed_time_ahead_pct\", \"station_report_older_than_24h_rows\", \"station_report_older_than_24h_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest",
+      "kind": "sqlite view",
+      "rows": 4577,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"bikes_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"status_source\", \"capacity_exceeded\", \"issue_flags\", \"in_service\", \"fill_ratio\", \"is_empty\", \"is_full\", \"name\", \"latitude\", \"longitude\", \"capacity\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency",
+      "kind": "sqlite view",
+      "rows": 4527,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"snapshots_in_service\", \"times_empty\", \"times_full\", \"empty_share_pct\", \"full_share_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status",
+      "kind": "sqlite view",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"bikes_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"status_source\", \"capacity_exceeded\", \"issue_flags\", \"in_service\", \"fill_ratio\", \"is_empty\", \"is_full\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "output",
+      "dataset": "stage4_output/analytics_report.html",
+      "kind": "html",
+      "rows": null,
+      "columns": null,
+      "sha256": "0f714a9fa6257e48c641fc5cb3c11db8115e9da2da8ab6b161e650bd53f4fb66",
+      "bytes": 1287437,
+      "modified_at": "2026-12-02T06:41:36+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "output",
+      "dataset": "stage4_output/charts",
+      "kind": "folder",
+      "rows": 5,
+      "columns": null,
+      "sha256": null,
+      "bytes": 948339,
+      "modified_at": "2026-12-02T06:41:36+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "output",
+      "dataset": "stage4_output/metrics",
+      "kind": "folder",
+      "rows": 7,
+      "columns": null,
+      "sha256": null,
+      "bytes": 18628,
+      "modified_at": "2026-12-02T06:41:35+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_build_analytics",
+      "role": "output",
+      "dataset": "stage4_output/serving_manifest.json",
+      "kind": "json",
+      "rows": null,
+      "columns": null,
+      "sha256": "bb711ab89c1f4fd8ba6c0a9f9768a2f424f16cab94413ed3f80af7f4e8af24d3",
+      "bytes": 1457,
+      "modified_at": "2026-12-02T06:41:36+00:00"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "kind": "sqlite table",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"last_reported\", \"info_last_updated\", \"status_last_updated\", \"info_ttl_seconds\", \"status_ttl_seconds\", \"info_feed_age_seconds\", \"status_feed_age_seconds\", \"info_feed_stale_by_ttl\", \"status_feed_stale_by_ttl\", \"info_feed_timestamp_ahead_of_collection\", \"status_feed_timestamp_ahead_of_collection\", \"last_reported_age_hours\", \"last_reported_stale_over_24h\", \"last_reported_future_vs_collection\", \"status_missing\", \"raw_snapshot_matched\", \"gbfs_version\", \"gbfs_version_evidence\", \"source_provider\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"bikes_disabled\", \"docks_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"station_capacity\", \"capacity_exceeded\", \"capacity_excess\", \"last_reported_placeholder_86400\", \"station_not_installed\", \"inactive_station_placeholder_timestamp\", \"issue_flags\", \"source_file\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "kind": "sqlite table",
+      "rows": 4579,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"invalid_coordinates\", \"metadata_collected_at\", \"capacity_source_collected_at\", \"source_provider\", \"gbfs_version\", \"gbfs_version_evidence\", \"discovery_url\", \"info_source_url\", \"status_source_url\", \"observed_in_current_snapshot\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "input",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"status_rows\", \"capacity_exceeded_rows\", \"last_reported_86400_rows\", \"placeholder_rows_not_installed\", \"not_installed_rows\", \"stale_status_feed_rows\", \"feed_time_ahead_rows\", \"station_report_older_than_24h_rows\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"snapshot_utc\", \"stations\", \"stations_in_service\", \"stations_not_installed\", \"total_capacity\", \"bikes_available\", \"docks_available\", \"bikes_disabled\", \"fill_pct\", \"empty_stations\", \"full_stations\", \"empty_pct\", \"full_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline",
+      "kind": "sqlite view",
+      "rows": 24,
+      "columns": "[\"city\", \"collected_at\", \"stations_in_service\", \"bikes_available\", \"docks_available\", \"fill_pct\", \"empty_pct\", \"full_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"newest_collection_utc\", \"status_last_updated\", \"status_ttl_seconds\", \"status_feed_age_seconds\", \"status_feed_stale_by_ttl\", \"source_provider\", \"discovery_url\", \"snapshots\", \"first_collection_utc\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates",
+      "kind": "sqlite view",
+      "rows": 3,
+      "columns": "[\"city\", \"status_rows\", \"capacity_exceeded_rows\", \"capacity_exceeded_pct\", \"last_reported_86400_rows\", \"last_reported_86400_pct\", \"not_installed_rows\", \"not_installed_pct\", \"stale_status_feed_rows\", \"stale_status_feed_pct\", \"feed_time_ahead_rows\", \"feed_time_ahead_pct\", \"station_report_older_than_24h_rows\", \"station_report_older_than_24h_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest",
+      "kind": "sqlite view",
+      "rows": 4577,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"bikes_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"status_source\", \"capacity_exceeded\", \"issue_flags\", \"in_service\", \"fill_ratio\", \"is_empty\", \"is_full\", \"name\", \"latitude\", \"longitude\", \"capacity\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency",
+      "kind": "sqlite view",
+      "rows": 4527,
+      "columns": "[\"city\", \"station_id\", \"name\", \"latitude\", \"longitude\", \"capacity\", \"snapshots_in_service\", \"times_empty\", \"times_full\", \"empty_share_pct\", \"full_share_pct\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "step": "4_serving_views",
+      "role": "output",
+      "dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status",
+      "kind": "sqlite view",
+      "rows": 39600,
+      "columns": "[\"city\", \"station_id\", \"collected_at\", \"bikes_available\", \"docks_available\", \"bikes_disabled\", \"is_installed\", \"is_renting\", \"is_returning\", \"status_source\", \"capacity_exceeded\", \"issue_flags\", \"in_service\", \"fill_ratio\", \"is_empty\", \"is_full\"]",
+      "sha256": null,
+      "bytes": null,
+      "modified_at": null
+    }
+  ],
+  "lineage_edge": [
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/feed_freshness_history.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#cities"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/feed_freshness_history.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#feed_freshness_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/feed_freshness_history.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#free_vehicle_type_counts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/feed_freshness_history.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#raw_gbfs_feed_stage"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/feed_freshness_history.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/feed_freshness_history.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#cities"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#feed_freshness_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#free_vehicle_type_counts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#raw_gbfs_feed_stage"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/free_vehicle_type_counts.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/station_status_history_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#cities"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/station_status_history_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#feed_freshness_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/station_status_history_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#free_vehicle_type_counts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/station_status_history_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#raw_gbfs_feed_stage"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/station_status_history_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/station_status_history_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/stations_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#cities"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/stations_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#feed_freshness_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/stations_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#free_vehicle_type_counts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/stations_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#raw_gbfs_feed_stage"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/stations_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "cleaned_output/stations_clean.csv",
+      "step": "3_load_sqlite",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "input/Bike_Sharing_Project_Student1_Latest.zip",
+      "step": "2_clean_and_validate",
+      "target_dataset": "cleaned_output/feed_freshness_history.csv"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "input/Bike_Sharing_Project_Student1_Latest.zip",
+      "step": "2_clean_and_validate",
+      "target_dataset": "cleaned_output/free_vehicle_type_counts.csv"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "input/Bike_Sharing_Project_Student1_Latest.zip",
+      "step": "2_clean_and_validate",
+      "target_dataset": "cleaned_output/quality_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "input/Bike_Sharing_Project_Student1_Latest.zip",
+      "step": "2_clean_and_validate",
+      "target_dataset": "cleaned_output/station_status_history_clean.csv"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "input/Bike_Sharing_Project_Student1_Latest.zip",
+      "step": "2_clean_and_validate",
+      "target_dataset": "cleaned_output/stations_clean.csv"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "input/Bike_Sharing_Project_Student1_Latest.zip",
+      "step": "2_clean_and_validate",
+      "target_dataset": "cleaned_output/validation_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#cities",
+      "step": "3_verify_storage",
+      "target_dataset": "student3_output/storage_verification_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#feed_freshness_history",
+      "step": "3_verify_storage",
+      "target_dataset": "student3_output/storage_verification_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#free_vehicle_type_counts",
+      "step": "3_verify_storage",
+      "target_dataset": "student3_output/storage_verification_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#raw_gbfs_feed_stage",
+      "step": "3_verify_storage",
+      "target_dataset": "student3_output/storage_verification_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_capacity_conflicts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_city_availability_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_latest_station_status"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_bike_change"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_fill_rank"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_status_enriched"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "3_verify_storage",
+      "target_dataset": "student3_output/storage_verification_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#station_status_history",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_capacity_conflicts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_city_availability_history"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_latest_station_status"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_bike_change"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_fill_rank"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_create_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_station_status_enriched"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "3_verify_storage",
+      "target_dataset": "student3_output/storage_verification_report.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#stations",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_data_quality_summary",
+      "step": "4_serving_views",
+      "target_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/analytics_report.html"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/charts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/metrics"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_kpis",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/serving_manifest.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/analytics_report.html"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/charts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/metrics"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_city_timeline",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/serving_manifest.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/analytics_report.html"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/charts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/metrics"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_data_freshness",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/serving_manifest.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/analytics_report.html"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/charts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/metrics"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_quality_rates",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/serving_manifest.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/analytics_report.html"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/charts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/metrics"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_latest",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/serving_manifest.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/analytics_report.html"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/charts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/metrics"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_problem_frequency",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/serving_manifest.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/analytics_report.html"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/charts"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/metrics"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "sqlite:student3_output/bike_sharing.sqlite#vw_s4_station_status",
+      "step": "4_build_analytics",
+      "target_dataset": "stage4_output/serving_manifest.json"
+    },
+    {
+      "run_id": "20261202T064123Z-fd0a5b",
+      "source_dataset": "student3_output/bike_sharing.sqlite",
+      "step": "3_backup",
+      "target_dataset": "student3_output/bike_sharing_backup.sqlite"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Failure handling: collect mode with the APIs unreachable (MAX_RETRIES=1, PIPELINE_STEP_RETRIES=1).
+The collect step fails, is retried once, then every dependent step is skipped.
+The database and dashboard keep the last good build.
+
+2026-12-02 06:42:06,584 | INFO | Run 20261202T064206Z-155106 started (collect)
+2026-12-02 06:42:06,584 | INFO | START 1_collect (attempt 1)
+2026-12-02 06:42:07,330 | ERROR | FAIL  1_collect (exit 1) - see pipeline_runs/1_collect.out.txt
+2026-12-02 06:42:07,330 | INFO | Retry 1_collect in 2s
+2026-12-02 06:42:09,331 | INFO | START 1_collect (attempt 2)
+2026-12-02 06:42:10,077 | ERROR | FAIL  1_collect (exit 1) - see pipeline_runs/1_collect.out.txt
+2026-12-02 06:42:10,079 | WARNING | SKIP  2_clean_and_validate (needs 1_collect, which did not succeed)
+2026-12-02 06:42:10,081 | WARNING | SKIP  3_load_sqlite (needs 2_clean_and_validate, which did not succeed)
+2026-12-02 06:42:10,082 | WARNING | SKIP  3_create_views (needs 3_load_sqlite, which did not succeed)
+2026-12-02 06:42:10,083 | WARNING | SKIP  3_verify_storage (needs 3_create_views, which did not succeed)
+2026-12-02 06:42:10,085 | WARNING | SKIP  3_backup (needs 3_verify_storage, which did not succeed)
+2026-12-02 06:42:10,086 | WARNING | SKIP  4_serving_views (needs 3_create_views, which did not succeed)
+2026-12-02 06:42:10,087 | WARNING | SKIP  4_build_analytics (needs 4_serving_views, 3_verify_storage, which did not succeed)
+2026-12-02 06:42:10,089 | INFO | Run 20261202T064206Z-155106 failed: 0/8 steps succeeded. Tracking: pipeline_runs/run_20261202T064206Z-155106.json

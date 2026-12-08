@@ -1,0 +1,4 @@
+city,status_rows,capacity_exceeded_rows,capacity_exceeded_pct,last_reported_86400_rows,last_reported_86400_pct,not_installed_rows,not_installed_pct,stale_status_feed_rows,stale_status_feed_pct,feed_time_ahead_rows,feed_time_ahead_pct,station_report_older_than_24h_rows,station_report_older_than_24h_pct
+New York,25190,21,0.08,400,1.59,264,1.05,15114,60.0,0,0.0,253,1.0
+Paris,10668,104,0.97,0,0.0,16,0.15,0,0.0,0,0.0,157,1.47
+Barcelona,3742,0,0.0,0,0.0,16,0.43,1068,28.54,1068,28.54,35,0.94
