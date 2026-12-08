@@ -178,4 +178,36 @@ cython_debug/
 #  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
-.cursorindexingignore
+.cursorindexingignore# ملفات بايثون
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# الملفات السرية
+.env
+.env.*
+!.env.example
+
+# قواعد البيانات والنسخ الاحتياطية
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.bak
+
+# البيانات والمخرجات
+stage1_output/
+cleaned_output/
+student3_output/
+stage4_output/
+
+# الملفات المؤقتة
+.DS_Store
+*.log
+*.tmp
+# Input archives and generated run files
+input/
+pipeline_runs/
+*.zip
