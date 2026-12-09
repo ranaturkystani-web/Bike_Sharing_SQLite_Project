@@ -52,5 +52,8 @@ This index maps the report appendices to the corresponding files in this reposit
 - [Failure-handling evidence](docs/evidence_failure_handling.txt)
 - [Execution screenshots](docs/screenshots/)
 
+## Appendix J — GitHub Repository and Publication
+- [Repository visibility, permissions, publication scope, data protection and update process](docs/GITHUB_PUBLICATION.md)
+
 ## Data and privacy note
 This repository is intended for source-code review and reproducibility. Raw third-party data archives, generated database files, and local runtime artifacts are not required to inspect the implementation. Data retrieval and any redistribution remain subject to the relevant provider terms documented in [Sources and Licenses](docs/SOURCES_AND_LICENSES.md).
