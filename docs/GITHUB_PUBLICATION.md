@@ -4,7 +4,7 @@ The final source-code package is published in this public GitHub repository as a
 
 - Repository: https://github.com/ranaturkystani-web/Bike_Sharing_SQLite_Project
 - Default branch: `main`
-- Appendix index: [Appendices A–I](../APPENDICES.md)
+- Appendix index: [Appendices A–J](../APPENDICES.md)
 
 ## Repository visibility and permissions
 
@@ -12,7 +12,7 @@ The repository visibility is **Public**. Anyone can view, clone and download the
 
 ## What is published
 
-The repository contains source code, SQL scripts, Pandera validation schemas, Docker configuration, automated tests, documentation, column-lineage material and selected execution evidence. The [Appendices A–I index](../APPENDICES.md) maps the report appendices to their corresponding files.
+The repository contains source code, SQL scripts, Pandera validation schemas, Docker configuration, automated tests, documentation, column-lineage material and selected execution evidence. The [Appendices A–J index](../APPENDICES.md) maps the report appendices to their corresponding files.
 
 ## What is excluded and why
 
