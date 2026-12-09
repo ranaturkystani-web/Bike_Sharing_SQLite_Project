@@ -24,7 +24,7 @@ The repository's `.gitignore` excludes local environment files, virtual environm
 
 A contributor makes and reviews a change, commits it, and pushes it to GitHub. Each pushed commit is recorded in the repository history, allowing the team to review changes and return to an earlier version. Only the owner and collaborators with granted write permission can push changes.
 
-GitHub stores and versions the project files. It does not automatically execute the data pipeline or host the Streamlit dashboard.
+GitHub stores and versions the project files. It does not automatically execute the data pipeline or host the Streamlit dashboard. No GitHub Actions schedule is configured in this repository; scheduled collection is a process started and kept running by the user.
 
 ## How to refresh the data and rebuild the outputs
 
