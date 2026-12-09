@@ -42,6 +42,10 @@ python run_pipeline.py --collect --interval-minutes 30 --runs 48
 
 The database, generated outputs and dashboard remain local or run in Docker unless separately deployed to a server. GitHub publication alone does not make the dashboard public or schedule data collection.
 
+## Tool selection and scope note
+
+The original project brief proposed SQLite, and the final integrated implementation uses SQLite after an initial PostgreSQL handover was explored. This is portable for local course use, but it does not meet the later mandate's explicit PostgreSQL, DuckDB or Apache Iceberg requirement. This gap is disclosed in [Project Scope and Tool Note](PROJECT_SCOPE_AND_TOOL_NOTE.md), together with the team's explanation of supplementary AI-assisted troubleshooting and documentation support.
+
 ## Reproducibility and attribution
 
 Reviewers can follow Appendix A to install dependencies and run the pipeline, then inspect the implementation and evidence in Appendices B–J. Source data must be obtained from the relevant GBFS providers, with provider attribution and licence conditions retained.
