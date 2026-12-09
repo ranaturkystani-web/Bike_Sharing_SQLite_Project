@@ -1,0 +1,49 @@
+# GitHub Repository and Publication
+
+The final source-code package is published in this public GitHub repository as a supplementary reference for the project submission.
+
+- Repository: https://github.com/ranaturkystani-web/Bike_Sharing_SQLite_Project
+- Default branch: `main`
+- Appendix index: [Appendices A–I](../APPENDICES.md)
+
+## Repository visibility and permissions
+
+The repository visibility is **Public**. Anyone can view, clone and download the published source files without being granted write access. Public visibility does not allow the public to modify the repository. Changes can be pushed only by the repository owner or collaborators who have been explicitly invited and granted a write-capable permission. Repository administration and permission management remain under the owner's control.
+
+## What is published
+
+The repository contains source code, SQL scripts, Pandera validation schemas, Docker configuration, automated tests, documentation, column-lineage material and selected execution evidence. The [Appendices A–I index](../APPENDICES.md) maps the report appendices to their corresponding files.
+
+## What is excluded and why
+
+Raw third-party data archives are not redistributed. The project's source review records that Citi Bike's official data-sharing policy prohibits stand-alone redistribution; users should retrieve source data from the providers and comply with their terms. Generated databases, bulk CSV outputs, backups and local runtime files are excluded because they are not required for source-code review. API credentials, passwords and environment-specific secrets must not be committed.
+
+The pipeline does not persist rotating `bike_id` or `vehicle_id` values. It retains aggregate vehicle counts by vehicle type only.
+
+## How the repository is updated
+
+A contributor makes and reviews a change, commits it, and pushes it to GitHub. Each pushed commit is recorded in the repository history, allowing the team to review changes and return to an earlier version. Only the owner and collaborators with granted write permission can push changes.
+
+GitHub stores and versions the project files. It does not automatically execute the data pipeline or host the Streamlit dashboard.
+
+## How to refresh the data and rebuild the outputs
+
+To collect a fresh snapshot and rebuild the outputs, an authorized user runs the following command in the configured project environment:
+
+```bash
+python run_pipeline.py --collect
+```
+
+The optional scheduled mode repeats collection every 30 minutes for 24 hours while the process remains running:
+
+```bash
+python run_pipeline.py --collect --interval-minutes 30 --runs 48
+```
+
+The database, generated outputs and dashboard remain local or run in Docker unless separately deployed to a server. GitHub publication alone does not make the dashboard public or schedule data collection.
+
+## Reproducibility and attribution
+
+Reviewers can follow Appendix A to install dependencies and run the pipeline, then inspect the implementation and evidence in Appendices B–I. Source data must be obtained from the relevant GBFS providers, with provider attribution and licence conditions retained.
+
+GitHub is a supplementary source-code reference for the final submission. It is not a claim that Git was used throughout the team's earlier development workflow.
