@@ -4,7 +4,7 @@ Umm Al-Qura University — Data Engineering course project.
 
 The pipeline collects public bike-share data from New York (Citi Bike), Paris (Vélib') and Barcelona (Bicing) using the GBFS standard, cleans and validates it, stores it in SQLite, and serves it through an interactive dashboard and analytics report.
 
-**Report appendix links:** [Appendices A–I source-code index](APPENDICES.md)
+**Report appendix links:** [Appendices A–J index](APPENDICES.md)
 
 ![Architecture](docs/architecture.png)
 
