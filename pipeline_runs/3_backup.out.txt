@@ -1,2 +1,0 @@
-Backup: ./student3_output/bike_sharing_backup.sqlite
-Integrity: ok; status rows: 39600

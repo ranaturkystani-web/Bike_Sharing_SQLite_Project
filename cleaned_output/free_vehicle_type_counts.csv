@@ -1,7 +1,0 @@
-﻿city,collected_at,feed_name,vehicle_type_id,available_vehicle_count,total_vehicle_records_observed,last_updated,ttl_seconds,feed_age_seconds,feed_stale_by_ttl,source_file
-New York,2026-11-29T09:24:54Z,free_bike_status,__no_available_vehicle__,0,0,2026-11-29T09:23:13Z,60,101.0,True,raw_data/New_York/historical/20261129_092454
-New York,2026-11-29T10:46:47Z,free_bike_status,__no_available_vehicle__,0,0,2026-11-29T10:45:13Z,60,94.0,True,historical_data/New_York/20261129_104647
-New York,2026-11-29T11:37:50Z,free_bike_status,__no_available_vehicle__,0,0,2026-11-29T11:37:14Z,60,36.0,False,historical_data/New_York/20261129_113750
-New York,2026-11-29T11:40:50Z,free_bike_status,__no_available_vehicle__,0,0,2026-11-29T11:40:13Z,60,37.0,False,historical_data/New_York/20261129_114050
-New York,2026-11-29T11:45:28Z,free_bike_status,__no_available_vehicle__,0,0,2026-11-29T11:44:14Z,60,74.0,True,historical_data/New_York/20261129_114528
-New York,2026-11-29T11:59:11.093426Z,free_bike_status,__no_available_vehicle__,0,0,2026-11-29T11:58:13Z,60,58.093,False,raw_data/New_York
