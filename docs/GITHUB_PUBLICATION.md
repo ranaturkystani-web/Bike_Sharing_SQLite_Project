@@ -18,7 +18,7 @@ The repository contains source code, SQL scripts, Pandera validation schemas, Do
 
 Raw third-party data archives are not redistributed. The project's source review records that Citi Bike's official data-sharing policy prohibits stand-alone redistribution; users should retrieve source data from the providers and comply with their terms. Generated databases, bulk CSV outputs, backups and local runtime files are excluded because they are not required for source-code review. API credentials, passwords and environment-specific secrets must not be committed.
 
-The pipeline does not persist rotating `bike_id` or `vehicle_id` values. It retains aggregate vehicle counts by vehicle type only.
+The repository's `.gitignore` excludes local environment files, virtual environments, database and backup files, input archives, generated output folders, logs and temporary files. These ignore rules do not delete anything from a contributor's computer; they only prevent those local artifacts from being added to Git commits. The pipeline does not persist rotating `bike_id` or `vehicle_id` values. It retains aggregate vehicle counts by vehicle type only.
 
 ## How the repository is updated
 
