@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import tempfile
 from collections import Counter, defaultdict
@@ -167,12 +168,13 @@ def _city_key_from_name(name: str) -> str | None:
 
 
 def _safe_extract(zip_path: Path, destination: Path) -> None:
+    root = destination.resolve()
     with ZipFile(zip_path) as archive:
         for member in archive.infolist():
-            target = (destination / member.filename).resolve()
-            if not str(target).startswith(str(destination.resolve()) + "/") and target != destination.resolve():
+            target = (root / member.filename).resolve()
+            if os.path.commonpath([str(root), str(target)]) != str(root):
                 raise ValueError(f"Unsafe path in input ZIP: {member.filename}")
-        archive.extractall(destination)
+        archive.extractall(root)
 
 
 def _looks_like_project_root(path: Path) -> bool:
