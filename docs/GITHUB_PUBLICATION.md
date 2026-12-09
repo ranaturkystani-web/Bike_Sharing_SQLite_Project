@@ -8,7 +8,7 @@ The final source-code package is published in this public GitHub repository as a
 
 ## Repository visibility and permissions
 
-The repository visibility is **Public**. Anyone can view, clone and download the published source files without being granted write access. Public visibility does not allow the public to modify the repository. Changes can be pushed only by the repository owner or collaborators who have been explicitly invited and granted a write-capable permission. Repository administration and permission management remain under the owner's control.
+The repository visibility is **Public**. Anyone can view, clone and download the published source files without being granted write access. Public visibility does not allow the public to modify the repository. Changes can be pushed only by the repository owner or collaborators who have been explicitly invited and granted a write-capable permission. The connected owner account was verified with Admin and Push permissions. Repository administration and permission management remain under the owner's control.
 
 ## What is published
 
@@ -44,6 +44,6 @@ The database, generated outputs and dashboard remain local or run in Docker unle
 
 ## Reproducibility and attribution
 
-Reviewers can follow Appendix A to install dependencies and run the pipeline, then inspect the implementation and evidence in Appendices B–I. Source data must be obtained from the relevant GBFS providers, with provider attribution and licence conditions retained.
+Reviewers can follow Appendix A to install dependencies and run the pipeline, then inspect the implementation and evidence in Appendices B–J. Source data must be obtained from the relevant GBFS providers, with provider attribution and licence conditions retained.
 
 GitHub is a supplementary source-code reference for the final submission. It is not a claim that Git was used throughout the team's earlier development workflow.
