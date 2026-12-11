@@ -32,6 +32,16 @@ docker compose up --build
 
 **Docker Compose behaviour:** the Compose pipeline service now runs `python run_pipeline.py --collect` by default. It attempts to collect fresh GBFS data from all three city feeds, then cleans and validates the data, loads SQLite, verifies storage and builds the analytics outputs. When the pipeline service finishes successfully, the dashboard starts on [http://localhost:8501](http://localhost:8501). This requires internet access and available upstream feeds. See [the Mac live-demo guide](docs/DOCKER_LIVE_DEMO.md) and [Appendix A](APPENDICES.md#appendix-a--how-to-run-the-project).
 
+## 2.1 Verified Docker run (11 December 2026)
+
+The final Compose configuration was run successfully on a Mac using:
+
+```bash
+docker compose up --build
+```
+
+The live collection-mode run `20261211T080306Z-ba80b4` completed all 8/8 pipeline steps, exited with code 0, and started the Streamlit dashboard at http://localhost:8501. The observed Overview snapshot showed New York 33,630 bikes (50.3% fill), Paris 18,842 (39.5%), and Barcelona 5,193 (36.8%). These are values from that specific run, not permanent statistics. Full details: [11 Dec live execution evidence](docs/evidence_latest_run_20261211.md).
+
 ## 3. Main source files
 
 | Component | Source |
