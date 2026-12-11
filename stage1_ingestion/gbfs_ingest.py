@@ -6,7 +6,6 @@ The output folder layout is the same as before, so Stage 2 reads it unchanged.
 Examples (run from the project root):
     python stage1_ingestion/gbfs_ingest.py --city all
     python stage1_ingestion/gbfs_ingest.py --city paris --output stage1_output
-    python stage1_ingestion/gbfs_ingest.py --city all --interval-minutes 30 --runs 48
 
 Settings come from environment variables (defaults in brackets):
     REQUEST_TIMEOUT [30]  MAX_RETRIES [3]  BACKOFF_FACTOR [2]
