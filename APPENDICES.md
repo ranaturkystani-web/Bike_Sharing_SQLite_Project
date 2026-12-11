@@ -47,13 +47,17 @@ This index maps the report appendices to the corresponding files in this reposit
 - [Column lineage CSV](docs/column_lineage.csv)
 
 ## Appendix I — Execution Evidence
-- [Latest run evidence](docs/evidence_latest_run_20261208.md)
+- [8 Dec collection-mode and Pandera evidence](docs/evidence_latest_run_20261208.md)
+- [11 Dec Docker live execution evidence](docs/evidence_latest_run_20261211.md)
+- [11 Dec scheduler update smoke checks](docs/evidence_scheduler_update_20261211.md)
 - [Collection-mode execution evidence](docs/evidence_collect_mode_run.txt)
 - [Failure-handling evidence](docs/evidence_failure_handling.txt)
 - [Execution screenshots](docs/screenshots/)
 
 ## Appendix J — GitHub Repository and Publication
+- [Public GitHub repository](https://github.com/ranaturkystani-web/Bike_Sharing_SQLite_Project)
 - [Repository visibility, permissions, publication scope, data protection and update process](docs/GITHUB_PUBLICATION.md)
+- [Project scope and tool-selection note](docs/PROJECT_SCOPE_AND_TOOL_NOTE.md)
 
 ## Data and privacy note
 This repository is intended for source-code review and reproducibility. Raw third-party data archives, generated database files, and local runtime artifacts are not required to inspect the implementation. Data retrieval and any redistribution remain subject to the relevant provider terms documented in [Sources and Licenses](docs/SOURCES_AND_LICENSES.md).
