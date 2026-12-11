@@ -1,5 +1,9 @@
 # Docker Live Demo Guide (Mac)
 
+## Verified execution
+
+The final Compose configuration was successfully run on the owner's Mac on 11 December 2026. Run ID `20261211T080306Z-ba80b4` completed all 8/8 pipeline steps, exited with code 0, and started Streamlit at http://localhost:8501. See [the recorded execution evidence](evidence_latest_run_20261211.md) for the command, step list and observed dashboard values.
+
 ## What Docker Compose does
 
 Docker packages the Python runtime and required libraries. The Compose setup runs two services in sequence:
