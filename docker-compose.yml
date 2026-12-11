@@ -2,7 +2,7 @@ services:
   # Builds the database, views, charts and report, then exits.
   pipeline:
     build: .
-    command: ["python", "run_pipeline.py"]
+    command: ["python", "run_pipeline.py", "--collect"]
     volumes:
       - ./cleaned_output:/app/cleaned_output
       - ./student3_output:/app/student3_output
