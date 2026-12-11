@@ -30,7 +30,7 @@ python run_pipeline.py --collect --interval-minutes 30 --runs 48
 docker compose up --build
 ```
 
-The pipeline runs ingestion (when requested), cleaning and validation, SQLite loading, view creation, verification, backup, serving views, and analytics generation. See [Appendix A](APPENDICES.md#appendix-a--how-to-run-the-project) for run instructions.
+**Docker Compose behaviour:** the Compose pipeline service now runs `python run_pipeline.py --collect` by default. It attempts to collect fresh GBFS data from all three city feeds, then cleans and validates the data, loads SQLite, verifies storage and builds the analytics outputs. When the pipeline service finishes successfully, the dashboard starts on [http://localhost:8501](http://localhost:8501). This requires internet access and available upstream feeds. See [the Mac live-demo guide](docs/DOCKER_LIVE_DEMO.md) and [Appendix A](APPENDICES.md#appendix-a--how-to-run-the-project).
 
 ## 3. Main source files
 
