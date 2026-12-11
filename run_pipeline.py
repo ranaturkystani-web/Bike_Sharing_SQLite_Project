@@ -6,12 +6,13 @@
   doubles each time (PIPELINE_RETRY_WAIT_SECONDS, default 30).
 * Tracking: every run, step attempt and dataset (rows, columns, SHA-256) is stored in
   pipeline_runs/pipeline_metadata.sqlite, with dataset-level and column-level lineage.
-* Schedule: --interval-minutes and --runs repeat the whole pipeline.
+* Schedule: --interval-minutes and --runs repeat the whole pipeline at start-to-start intervals.
+  The process must remain running; this is not a background service or hosted scheduler.
 
 Examples (from the project root):
     python run_pipeline.py                       # rebuild from the submitted 29 Nov 2026 data
     python run_pipeline.py --collect             # collect fresh data first (needs internet)
-    python run_pipeline.py --collect --interval-minutes 30 --runs 48   # every 30 min for 24 h
+    python run_pipeline.py --collect --interval-minutes 60 --runs 25   # hourly start-to-start for 24 h
 """
 from __future__ import annotations
 
@@ -139,22 +140,40 @@ def run_once(collect: bool, log: logging.Logger, trigger: str = "manual") -> str
     return final
 
 
+def interval_wait_seconds(previous_start: float, interval_seconds: float, current_time: float) -> float:
+    """Return the remaining wait to preserve start-to-start scheduling."""
+    return max(0.0, previous_start + interval_seconds - current_time)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Run the bike-sharing data pipeline")
     ap.add_argument("--collect", action="store_true", help="collect fresh GBFS data first (needs internet)")
-    ap.add_argument("--interval-minutes", type=float, default=0, help="repeat every N minutes")
-    ap.add_argument("--runs", type=int, default=1, help="how many runs in scheduled mode")
+    ap.add_argument("--interval-minutes", type=float, default=0, help="start each run N minutes after the previous run started")
+    ap.add_argument("--runs", type=int, default=1, help="how many runs in scheduled mode (25 runs = 24 hourly intervals)")
     args = ap.parse_args(argv)
+    if args.runs < 1:
+        ap.error("--runs must be at least 1")
+    if args.interval_minutes < 0:
+        ap.error("--interval-minutes cannot be negative")
     log = setup_logger()
-    result = "success"
+    if not check_packages(log):
+        return 1
+    interval_seconds = args.interval_minutes * 60
+    previous_start = None
+    all_success = True
     for n in range(1, args.runs + 1):
+        if previous_start is not None and interval_seconds > 0:
+            delay = interval_wait_seconds(previous_start, interval_seconds, time.monotonic())
+            if delay > 0:
+                log.info("Waiting %.1f seconds until the next start-to-start interval", delay)
+                time.sleep(delay)
         if args.runs > 1:
             log.info("Scheduled run %d of %d", n, args.runs)
+        started_at = time.monotonic()
         result = run_once(args.collect, log, "scheduled" if args.runs > 1 else "manual")
-        if n < args.runs and args.interval_minutes > 0:
-            time.sleep(args.interval_minutes * 60)
-    return 0 if result == "success" else 1
-
+        all_success = all_success and result == "success"
+        previous_start = started_at
+    return 0 if all_success else 1
 
 if __name__ == "__main__":
     sys.exit(main())
