@@ -24,7 +24,7 @@ The repository's `.gitignore` excludes local environment files, virtual environm
 
 A contributor makes and reviews a change, commits it, and pushes it to GitHub. Each pushed commit is recorded in the repository history, allowing the team to review changes and return to an earlier version. Only the owner and collaborators with granted write permission can push changes.
 
-GitHub stores and versions the project files. It does not automatically execute the data pipeline or host the Streamlit dashboard. No GitHub Actions schedule is configured in this repository; scheduled collection is a process started and kept running by the user.
+GitHub stores and versions the project files. It does not automatically execute the data pipeline or host the Streamlit dashboard. No GitHub Actions schedule is configured in this repository; scheduled collection is a process started and kept running by the user. If a run exceeds the interval, the next run starts as soon as the previous one finishes.
 
 ## How to refresh the data and rebuild the outputs
 
@@ -34,17 +34,17 @@ To collect a fresh snapshot and rebuild the outputs, an authorized user runs the
 python run_pipeline.py --collect
 ```
 
-The optional scheduled mode repeats collection every 30 minutes for 24 hours while the process remains running:
+The optional local schedule repeats the full pipeline hourly for 24 hours (one immediate run plus 24 hourly intervals). Runs are timed start-to-start. Keep the process running in a terminal; this is not a background service:
 
 ```bash
-python run_pipeline.py --collect --interval-minutes 30 --runs 48
+python run_pipeline.py --collect --interval-minutes 60 --runs 25
 ```
 
-The database, generated outputs and dashboard remain local or run in Docker unless separately deployed to a server. GitHub publication alone does not make the dashboard public or schedule data collection.
+The public repository does not include the historical input archive; obtain it from the course ZIP for archive mode, or use `--collect` for new public data. The database, generated outputs and dashboard remain local or run in Docker unless separately deployed to a server. GitHub publication alone does not make the dashboard public or schedule data collection.
 
 ## Tool selection and scope note
 
-The original project brief proposed SQLite, and the final integrated implementation uses SQLite after an initial PostgreSQL handover was explored. This is portable for local course use, but it does not meet the later mandate's explicit PostgreSQL, DuckDB or Apache Iceberg requirement. This gap is disclosed in [Project Scope and Tool Note](PROJECT_SCOPE_AND_TOOL_NOTE.md), together with the team's explanation of supplementary AI-assisted troubleshooting and documentation support.
+The original Project Selection Assignment PDF explicitly proposed SQLite, and the final integrated implementation uses SQLite after a PostgreSQL handover was explored. This is portable for local course use, but it does not meet the later mandate's explicit PostgreSQL, DuckDB or Apache Iceberg requirement. This gap is disclosed in [Project Scope and Tool Note](PROJECT_SCOPE_AND_TOOL_NOTE.md), together with the team's explanation of supplementary AI-assisted troubleshooting and documentation support.
 
 ## Reproducibility and attribution
 
