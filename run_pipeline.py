@@ -156,8 +156,6 @@ def main(argv=None) -> int:
     if args.interval_minutes < 0:
         ap.error("--interval-minutes cannot be negative")
     log = setup_logger()
-    if not check_packages(log):
-        return 1
     interval_seconds = args.interval_minutes * 60
     previous_start = None
     all_success = True
