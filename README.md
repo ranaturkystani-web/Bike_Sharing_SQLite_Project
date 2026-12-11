@@ -26,7 +26,7 @@ Other modes:
 
 ```bash
 python run_pipeline.py --collect
-python run_pipeline.py --collect --interval-minutes 30 --runs 48
+python run_pipeline.py --collect --interval-minutes 60 --runs 25
 docker compose up --build
 ```
 
@@ -42,7 +42,7 @@ docker compose up --build
 
 The live collection-mode run `20261211T080306Z-ba80b4` completed all 8/8 pipeline steps, exited with code 0, and started the Streamlit dashboard at http://localhost:8501. The observed Overview snapshot showed New York 33,630 bikes (50.3% fill), Paris 18,842 (39.5%), and Barcelona 5,193 (36.8%). These are values from that specific run, not permanent statistics. Full details: [11 Dec live execution evidence](docs/evidence_latest_run_20261211.md).
 
-## 3. Main source files
+## 2.1 Dashboard filters\n\nThe dashboard provides a city multi-select, a city selector on the Stations tab, a station-status filter (all / empty / full), and a station-name search.\n\n## 3. Main source files
 
 | Component | Source |
 |---|---|
@@ -62,4 +62,4 @@ See [docs/SOURCES_AND_LICENSES.md](docs/SOURCES_AND_LICENSES.md) for source URLs
 
 ## 5. Repository scope
 
-This repository is provided for source-code review and reproducibility. Raw third-party archives, generated database files, and local runtime artifacts are not necessary to review the implementation and are kept outside the source-code index. GitHub publication is a supplementary final-submission resource; it should not be interpreted as evidence that Git was used for the team's earlier development workflow.
+This repository is provided for source-code review and reproducibility. Raw third-party archives, generated database files, and local runtime artifacts are not necessary to review the implementation and are kept outside the source-code index. GitHub was created after the main implementation work as a supplementary source-code reference; it is not evidence that Git was used for the team's earlier development workflow.
