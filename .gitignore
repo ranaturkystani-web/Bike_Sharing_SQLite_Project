@@ -211,3 +211,7 @@ stage4_output/
 input/
 pipeline_runs/
 *.zip
+# Course-only files containing student-specific information
+Bike_Sharing_Report*.docx
+Bike_Sharing_Presentation*.pptx
+docs/TEAM_CHARTER_TASK_LOG.md
