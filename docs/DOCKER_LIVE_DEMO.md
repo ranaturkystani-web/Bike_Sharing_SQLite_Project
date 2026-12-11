@@ -27,7 +27,7 @@ The Compose default is configured for a fresh collection. The standalone Dockerf
 
 6. Keep Terminal open. Wait until the pipeline reports that all stages succeeded and the dashboard service starts.
 7. Open http://localhost:8501 in Safari or another browser.
-8. Demonstrate the city selector, station search, charts and displayed availability metrics. Explain that these values are read from the SQLite database created by the pipeline.
+8. Demonstrate the city multi-select in the sidebar, then open Stations and use the city selector, status filter (all / empty / full), and station-name search. These are distinct interactive filters; also show the trends chart and availability metrics. Explain that these values are read from the SQLite database created by the pipeline.
 9. After the demo, return to Terminal, press Control+C, then run:
 
    ```bash
